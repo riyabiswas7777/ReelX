@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="amoled_black">#000000</color>
+    <color name="surface_dark">#0E0E11</color>
+    <color name="surface_elevated">#18181D</color>
+    <color name="surface_overlay">#CC0C0C0F</color>
+    <color name="stroke_subtle">#2EFFFFFF</color>
+    <color name="text_primary">#F4F4F5</color>
+    <color name="text_secondary">#A1A1AA</color>
+    <color name="accent_primary">#FF2E5B</color>
+    <color name="accent_on_primary">#FFFFFF</color>
+    <color name="accent_muted">#26FF2E5B</color>
+    <color name="status_warning">#F59E0B</color>
+    <color name="status_error">#EF4444</color>
+</resources>

@@ -1,0 +1,73 @@
+name: Build & Release Signed APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Decode signing keystore
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+        run: |
+          if [ -z "$KEYSTORE_B64" ]; then
+            echo "ERROR: KEYSTORE_B64 secret is missing!" >&2
+            exit 1
+          fi
+          printf '%s' "$KEYSTORE_B64" | tr -d '\n\r ' | base64 --decode > "${{ runner.temp }}/release.keystore"
+
+      - name: Build signed release APK
+        env:
+          KEYSTORE_FILE: ${{ runner.temp }}/release.keystore
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: gradle --no-daemon assembleRelease
+
+      - name: Verify APK signature
+        run: |
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n 1)
+          APK=$(find app/build/outputs/apk/release -name "*.apk" | head -n 1)
+          echo "APK=$APK"
+          "$APKSIGNER" verify --verbose "$APK"
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ReelX-signed-release
+          path: app/build/outputs/apk/release/*.apk
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v2.0-${{ github.run_number }}"
+          APK=$(find app/build/outputs/apk/release -name "*.apk" | head -n 1)
+          cp "$APK" ReelX-release.apk
+          gh release create "$TAG" ReelX-release.apk \
+            --title "ReelX $TAG" \
+            --notes "Signed release build of ReelX (20 sources, muted autoplay, app-style loader, ad blocker, direct video download, promo signup card hidden)."
+
+      - name: Shred temporary keystore
+        if: always()
+        run: rm -f "${{ runner.temp }}/release.keystore"

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ReelX</string>
+    <string name="tagline">Just Scroll.</string>
+
+    <string name="source_tik_porn">Tik.Porn</string>
+    <string name="source_xxx_follow">XXXFollow</string>
+
+    <string name="action_controls">Controls</string>
+    <string name="action_mute_toggle">Toggle mute</string>
+    <string name="action_download">Download direct video</string>
+    <string name="msg_download_started">Download started (saved to Downloads).</string>
+    <string name="msg_download_unavailable">Direct download is not available for this stream (only direct unprotected MP4/WebM files are supported).</string>
+    <string name="msg_download_failed">Could not start download.</string>
+    <string name="msg_muted">Video muted.</string>
+    <string name="msg_unmuted">Video unmuted.</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_reload">Reload current feed</string>
+    <string name="action_switch_source">Switch source</string>
+    <string name="action_open_external">Open in browser</string>
+    <string name="action_clear_history">Clear browsing history</string>
+    <string name="action_clear_cookies">Clear website cookies</string>
+    <string name="action_privacy_policy">Privacy Policy</string>
+    <string name="action_close">Close</string>
+    <string name="action_agree">Continue</string>
+
+    <string name="label_clean_mode">Clean Mode</string>
+    <string name="desc_clean_mode">Hides non-essential site headers, footers, nav bars, and promos while keeping age gates, login, consent, and video controls.</string>
+    <string name="label_private_mode">Private Browsing</string>
+    <string name="desc_private_mode">Uses an isolated ephemeral WebView profile when supported, disables caching/form saving, and clears session data on exit.</string>
+    <string name="label_private_badge">PRIVATE</string>
+
+    <string name="msg_offline">No internet connection. Waiting to reconnect…</string>
+    <string name="msg_history_cleared">Browsing history and cache cleared.</string>
+    <string name="msg_cookies_cleared">Website cookies and storage cleared.</string>
+    <string name="msg_private_on">Private Browsing enabled.</string>
+    <string name="msg_private_off">Private Browsing disabled. Temporary session cleared.</string>
+    <string name="msg_private_fallback">Note: this device\'s WebView does not support separate multi-profiles; session data is cleared automatically on toggle and exit.</string>
+    <string name="msg_age_or_layout_hint">If no video appears, complete any age verification or login prompt shown by the website, or turn Clean Mode off temporarily.</string>
+
+    <string name="err_title_network">Unable to load feed</string>
+    <string name="err_title_crash">Video renderer stopped</string>
+    <string name="err_body_crash">The WebView renderer crashed or ran out of memory. Tap Retry to safely recreate the player without restarting ReelX.</string>
+    <string name="err_title_ssl">Secure connection blocked</string>
+    <string name="err_body_ssl">The HTTPS certificate could not be verified. ReelX does not bypass security warnings.</string>
+    <string name="err_title_http">Website returned an error</string>
+    <string name="err_title_blocked">Non-HTTPS or external link blocked</string>
+    <string name="err_title_layout">Feed structure changed</string>
+    <string name="err_body_layout">No playable video elements were detected yet. You can disable Clean Mode, reload, or open the page directly in your browser.</string>
+    <string name="err_title_playback">Playback unavailable</string>
+    <string name="err_body_playback">The video format or stream could not play inside WebView. Check the site\'s controls or try reloading.</string>
+
+    <string name="privacy_policy_title">ReelX Privacy Policy</string>
+    <string name="privacy_policy_body">ReelX ("Just Scroll.") is a third-party, content-only video viewer.\n\n• No accounts or uploads: ReelX does not create user accounts, profiles, comments, analytics, or upload any personal content.\n• Third-party websites: Content is loaded directly inside Android WebView from tik.porn and www.xxxfollow.com. Those websites have their own privacy policies, age verification, login systems, and cookies.\n• Local storage only: Your preferences (Clean Mode, Private Browsing, last selected source) stay on this device via SharedPreferences and are excluded from cloud backup.\n• Data controls: You can clear browsing history/cache and website cookies at any time from Controls. Private Browsing uses an ephemeral WebView profile on supported devices and clears temporary session data on exit.\n• Security: HTTPS-only connections, Safe Browsing, no unrestricted JavaScript bridges, and no universal file access.\n• Compliance: ReelX never extracts, redistributes, or bypasses anti-bot protections, age verification, consent dialogs, or access restrictions.</string>
+</resources>
