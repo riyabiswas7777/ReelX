@@ -1,218 +1,40 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/rootContainer"
+    android:id="@+id/rootLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/amoled_black"
-    android:keepScreenOn="true">
+    android:orientation="vertical">
 
     <FrameLayout
-        android:id="@+id/webViewContainer"
+        android:id="@+id/fragmentContainer"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@color/amoled_black" />
+        android:layout_height="0dp"
+        android:layout_weight="1" />
 
-    <!-- Native app-style full-screen AMOLED loading screen with ReelX logo -->
-    <LinearLayout
-        android:id="@+id/appLoadingOverlay"
+    <View
+        android:id="@+id/bottomNavDivider"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@color/amoled_black"
-        android:gravity="center"
-        android:orientation="vertical"
-        android:visibility="gone">
+        android:layout_height="1dp"
+        android:background="@color/border_subtle" />
 
-        <ImageView
-            android:layout_width="96dp"
-            android:layout_height="96dp"
-            android:contentDescription="@string/app_name"
-            android:src="@drawable/reelx_logo" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:text="@string/tagline"
-            android:textColor="@color/accent_primary"
-            android:textSize="13sp" />
-
-        <com.google.android.material.progressindicator.CircularProgressIndicator
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:indeterminate="true"
-            app:indicatorColor="@color/accent_primary"
-            app:indicatorSize="32dp"
-            app:trackColor="#22FFFFFF"
-            app:trackThickness="3dp" />
-    </LinearLayout>
-
-    <!-- Ultra-minimal floating controls: left 3-dot/line provider button, open center, right icons -->
-    <LinearLayout
-        android:id="@+id/topOverlay"
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNav"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_gravity="top"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingStart="12dp"
-        android:paddingTop="10dp"
-        android:paddingEnd="12dp"
-        android:paddingBottom="8dp">
-
-        <ImageButton
-            android:id="@+id/btnProviders"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:background="@drawable/bg_pill"
-            android:contentDescription="@string/action_providers"
-            android:padding="9dp"
-            android:scaleType="fitCenter"
-            android:src="@drawable/ic_providers" />
-
-        <View
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:layout_weight="1" />
-
-        <TextView
-            android:id="@+id/privateBadge"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="6dp"
-            android:background="@drawable/bg_pill"
-            android:paddingStart="8dp"
-            android:paddingTop="4dp"
-            android:paddingEnd="8dp"
-            android:paddingBottom="4dp"
-            android:text="@string/label_private_badge"
-            android:textColor="@color/accent_primary"
-            android:textSize="9sp"
-            android:textStyle="bold"
-            android:visibility="gone" />
-
-        <ImageButton
-            android:id="@+id/btnMute"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:layout_marginStart="6dp"
-            android:background="@drawable/bg_pill"
-            android:contentDescription="@string/action_mute_toggle"
-            android:padding="9dp"
-            android:scaleType="fitCenter"
-            android:src="@drawable/ic_volume_off" />
-
-        <ImageButton
-            android:id="@+id/btnDownload"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:layout_marginStart="6dp"
-            android:background="@drawable/bg_pill"
-            android:contentDescription="@string/action_download"
-            android:padding="9dp"
-            android:scaleType="fitCenter"
-            android:src="@drawable/ic_download" />
-
-        <ImageButton
-            android:id="@+id/btnControls"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:layout_marginStart="6dp"
-            android:background="@drawable/bg_pill"
-            android:contentDescription="@string/action_controls"
-            android:padding="9dp"
-            android:scaleType="fitCenter"
-            android:src="@drawable/ic_tune" />
-    </LinearLayout>
-
-    <TextView
-        android:id="@+id/offlineBanner"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="bottom|center_horizontal"
-        android:layout_marginBottom="28dp"
-        android:background="@drawable/bg_pill"
-        android:paddingStart="16dp"
-        android:paddingTop="8dp"
-        android:paddingEnd="16dp"
-        android:paddingBottom="8dp"
-        android:text="@string/msg_offline"
-        android:textColor="@color/status_warning"
-        android:textSize="12sp"
-        android:visibility="gone" />
-
-    <LinearLayout
-        android:id="@+id/errorOverlay"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@color/amoled_black"
-        android:gravity="center"
-        android:orientation="vertical"
-        android:padding="28dp"
-        android:visibility="gone">
-
-        <TextView
-            android:id="@+id/errorTitle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:text="@string/err_title_network"
-            android:textColor="@color/text_primary"
-            android:textSize="20sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/errorMessage"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:gravity="center"
-            android:lineSpacingExtra="3dp"
-            android:textColor="@color/text_secondary"
-            android:textSize="14sp" />
-
-        <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:gravity="center"
-            android:orientation="horizontal">
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnErrorRetry"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/action_retry"
-                app:backgroundTint="@color/accent_primary"
-                app:cornerRadius="24dp" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnErrorSwitch"
-                style="@style/Widget.Material3.Button.OutlinedButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="12dp"
-                android:text="@string/action_switch_source"
-                android:textColor="@color/text_primary"
-                app:cornerRadius="24dp"
-                app:strokeColor="@color/stroke_subtle" />
-        </LinearLayout>
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnErrorExternal"
-            style="@style/Widget.Material3.Button.TextButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="@string/action_open_external"
-            android:textColor="@color/text_secondary" />
-    </LinearLayout>
+        android:layout_height="60dp"
+        android:background="@color/surface_dark"
+        app:itemActiveIndicatorStyle="@null"
+        app:itemIconSize="22dp"
+        app:itemIconTint="@color/text_primary"
+        app:itemTextColor="@color/text_secondary"
+        app:labelVisibilityMode="labeled"
+        app:menu="@menu/bottom_nav_menu" />
 
     <FrameLayout
-        android:id="@+id/fullscreenContainer"
+        android:id="@+id/fullscreenHost"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="@color/amoled_black"
         android:visibility="gone" />
-</FrameLayout>
+</LinearLayout>

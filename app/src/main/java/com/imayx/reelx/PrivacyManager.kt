@@ -6,90 +6,66 @@ import android.webkit.WebStorage
 import android.webkit.WebView
 import androidx.webkit.ProfileStore
 import androidx.webkit.WebViewFeature
+import com.imayx.reelx.data.HistoryDao
 
-/**
- * Handles privacy controls: clearing history/cache/cookies, private browsing
- * isolation (using AndroidX WebKit multi-profiles when supported), and policy metadata.
- */
-class PrivacyManager(private val context: Context) {
-
+class PrivacyManager(
+    private val context: Context,
+    private val historyDao: HistoryDao? = null
+) {
     fun isMultiProfileSupported(): Boolean =
         WebViewFeature.isFeatureSupported(WebViewFeature.MULTI_PROFILE)
 
-    fun profileNameFor(source: VideoSource, privateMode: Boolean): String =
-        if (privateMode) {
-            "reelx_private_${source.id}"
-        } else {
-            "reelx_${source.id}"
-        }
+    fun profileNameFor(sourceId: String, privateMode: Boolean): String =
+        if (privateMode) "reelx_priv_$sourceId" else "reelx_$sourceId"
 
-    fun clearHistory(webViews: Collection<WebView>) {
-        webViews.forEach { wv ->
-            wv.clearHistory()
-            wv.clearCache(true)
-            wv.clearFormData()
-        }
-        try {
-            WebStorage.getInstance().deleteAllData()
-        } catch (_: Throwable) {
-        }
+    suspend fun clearHistory(webViews: Collection<WebView>) {
+        webViews.forEach { it.clearHistory(); it.clearFormData() }
+        historyDao?.clearAll()
     }
 
-    fun clearCookies(webViews: Collection<WebView>, onComplete: () -> Unit = {}) {
+    fun clearCache(webViews: Collection<WebView>) {
+        webViews.forEach { it.clearCache(true) }
+        try { WebStorage.getInstance().deleteAllData() } catch (_: Throwable) {}
+    }
+
+    fun clearCookies(sourceIds: List<String>, webViews: Collection<WebView>, onComplete: () -> Unit = {}) {
         if (isMultiProfileSupported()) {
             val store = ProfileStore.getInstance()
-            val profileNames = buildList {
-                VideoSource.entries.forEach { src ->
-                    add(profileNameFor(src, privateMode = false))
-                    add(profileNameFor(src, privateMode = true))
-                }
-            }
-            profileNames.forEach { name ->
-                try {
-                    val profile = store.getProfile(name)
-                    if (profile != null) {
-                        profile.cookieManager.removeAllCookies(null)
-                        profile.cookieManager.flush()
-                        profile.webStorage.deleteAllData()
-                    }
-                } catch (_: Throwable) {
+            sourceIds.forEach { sid ->
+                listOf(profileNameFor(sid, false), profileNameFor(sid, true)).forEach { pname ->
+                    try {
+                        store.getProfile(pname)?.let { p ->
+                            p.cookieManager.removeAllCookies(null)
+                            p.cookieManager.flush()
+                            p.webStorage.deleteAllData()
+                        }
+                    } catch (_: Throwable) {}
                 }
             }
         }
-
         val cm = CookieManager.getInstance()
         cm.removeAllCookies {
             cm.flush()
-            try {
-                WebStorage.getInstance().deleteAllData()
-            } catch (_: Throwable) {
-            }
-            webViews.forEach { wv ->
-                wv.clearCache(true)
-            }
+            try { WebStorage.getInstance().deleteAllData() } catch (_: Throwable) {}
+            webViews.forEach { it.clearCache(true) }
             onComplete()
         }
     }
 
-    fun clearPrivateSessionData(privateWebViews: Collection<WebView>) {
-        privateWebViews.forEach { wv ->
-            wv.clearHistory()
-            wv.clearCache(true)
-            wv.clearFormData()
-        }
+    fun clearPrivateSessionData(sourceIds: List<String>, privateWebViews: Collection<WebView>) {
+        privateWebViews.forEach { it.clearHistory(); it.clearCache(true); it.clearFormData() }
         if (isMultiProfileSupported()) {
             val store = ProfileStore.getInstance()
-            VideoSource.entries.forEach { src ->
-                val name = profileNameFor(src, privateMode = true)
+            sourceIds.forEach { sid ->
+                val name = profileNameFor(sid, true)
                 try {
-                    store.getProfile(name)?.let { profile ->
-                        profile.cookieManager.removeAllCookies(null)
-                        profile.cookieManager.flush()
-                        profile.webStorage.deleteAllData()
+                    store.getProfile(name)?.let { p ->
+                        p.cookieManager.removeAllCookies(null)
+                        p.cookieManager.flush()
+                        p.webStorage.deleteAllData()
                     }
                     store.deleteProfile(name)
-                } catch (_: Throwable) {
-                }
+                } catch (_: Throwable) {}
             }
         } else {
             val cm = CookieManager.getInstance()
@@ -99,6 +75,5 @@ class PrivacyManager(private val context: Context) {
     }
 
     fun privacyPolicyTitle(): String = context.getString(R.string.privacy_policy_title)
-
     fun privacyPolicyBody(): String = context.getString(R.string.privacy_policy_body)
 }

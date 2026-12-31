@@ -1,12 +1,19 @@
 package com.imayx.reelx.adapters
 
-import com.imayx.reelx.VideoSource
-
 class XXXFollowAdapter : WebsiteAdapter {
+    override val sourceId = "xxx_follow"
+    override val adapterName = "XXXFollowAdapter"
+    override val supportedFeedMode = "Vertical Swipe"
+    override val supportedPlaybackMode = "HTML5 Inline + Fullscreen"
+    override val guestAccess = true
+    override val searchSupport = true
+    override val bookmarkSupport = true
+    override val downloadPermission = false
+    override val fullscreenSupport = true
+    override val ageVerificationHandling = "Preserved (index-module__ageVerif untouched)"
+    override val cleanModeCompatible = true
 
-    override val source: VideoSource = VideoSource.XXX_FOLLOW
-
-    override val cleanModeHideSelectors: List<String> = listOf(
+    override val cleanModeHideSelectors = listOf(
         "nav[class*=\"horizontal-menu-module__nav\"]",
         "div[class*=\"horizontal-menu-module__nav\"]",
         "[class*=\"horizontal-menu-module__navLinks\"]",
@@ -37,28 +44,7 @@ class XXXFollowAdapter : WebsiteAdapter {
         "[class*=\"index-module__title--\"]",
         "[class*=\"index-module__tags--\"]"
     )
-
-    override val preservedSelectors: List<String> = listOf(
-        "[class*=\"index-module__ageVerif\"]", "[class*=\"index-module__ageFilter\"]",
-        "[class*=\"index-module__loggedOutBtn\"]", "[role=\"dialog\"]", "[aria-modal=\"true\"]",
-        "[class*=\"age\"]", "[class*=\"consent\"]", "[class*=\"cookie\"]", "[class*=\"login\"]",
-        "[class*=\"index-module__swipeWrap\"]", "[class*=\"index-module__video\"]", "video"
-    )
-
-    override val feedContainerSelectors: List<String> = listOf(
-        "[class*=\"index-module__swipeWrap\"]", "[class*=\"index-module__videoResizer\"]", "video"
-    )
-
-    override val additionalCleanCss: String = """
-        [class*="index-module__swipeWrap"],[class*="index-module__videoResizer"] {
-          background-color: #000000 !important;
-          padding: 0 !important; margin: 0 !important;
-        }
-        video { background-color: #000000 !important; object-fit: contain !important; }
-        [class*="index-module__ageVerif"] { z-index: 2147483640 !important; }
-    """.trimIndent()
-
-    override val postLoadScript: String =
-        "if(document.documentElement){document.documentElement.style.backgroundColor='#000000';}" +
-            "if(document.body){document.body.style.backgroundColor='#000000';document.body.style.paddingTop='0';document.body.style.paddingBottom='0';}"
+    override val feedContainerSelectors = listOf("[class*=\"index-module__swipeWrap\"]", "[class*=\"index-module__videoResizer\"]", "video")
+    override val additionalCleanCss = "[class*=\"index-module__swipeWrap\"],[class*=\"index-module__videoResizer\"]{background-color:#000000 !important;padding:0 !important;margin:0 !important;}video{background-color:#000000 !important;object-fit:contain !important;}[class*=\"index-module__ageVerif\"]{z-index:2147483640 !important;}"
+    override val postLoadScript = "if(document.documentElement){document.documentElement.style.backgroundColor='#000000';}if(document.body){document.body.style.backgroundColor='#000000';document.body.style.paddingTop='0';document.body.style.paddingBottom='0';}"
 }

@@ -69,12 +69,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG="v2.1-${{ github.run_number }}"
+          TAG="v3.0-${{ github.run_number }}"
           APK=$(find app/build/outputs/apk/release -name "*.apk" | head -n 1)
           cp "$APK" ReelX-release.apk
           gh release create "$TAG" ReelX-release.apk \
             --title "ReelX $TAG" \
-            --notes "Signed release build of ReelX (20 sources, muted autoplay, app-style loader, ad blocker, direct video download, promo signup card hidden)."
+            --notes "ReelX v3.0 (iMAYX): WhatsAyX-inspired AMOLED UI, Room DB (8 tables), 18 named adapters, bottom nav (Home/Liked/Downloads/Sources/Settings), Source Health Monitor, JSON import/export, Global Search, Dashboard & Ad Statistics, Download Manager, URL obfuscation, anti-remod cert pinning, R8 hardening."
 
       - name: Shred temporary keystore
         if: always()

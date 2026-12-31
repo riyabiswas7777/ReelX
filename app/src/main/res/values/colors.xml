@@ -1,15 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="amoled_black">#000000</color>
-    <color name="surface_dark">#0E0E11</color>
-    <color name="surface_elevated">#18181D</color>
-    <color name="surface_overlay">#CC0C0C0F</color>
+    <color name="surface_dark">#111115</color>
+    <color name="surface_card">#16161B</color>
+    <color name="surface_elevated">#1E1E24</color>
+    <color name="surface_overlay">#CC0C0C10</color>
+    <color name="border_subtle">#27272A</color>
     <color name="stroke_subtle">#2EFFFFFF</color>
     <color name="text_primary">#F4F4F5</color>
     <color name="text_secondary">#A1A1AA</color>
+    <color name="text_muted">#71717A</color>
     <color name="accent_primary">#FF2E5B</color>
+    <color name="accent_violet">#8B5CF6</color>
+    <color name="accent_cyan">#06B6D4</color>
+    <color name="accent_emerald">#10B981</color>
     <color name="accent_on_primary">#FFFFFF</color>
-    <color name="accent_muted">#26FF2E5B</color>
+    <color name="status_ok">#10B981</color>
     <color name="status_warning">#F59E0B</color>
     <color name="status_error">#EF4444</color>
+    <color name="light_bg">#F8FAFC</color>
+    <color name="light_card">#FFFFFF</color>
+    <color name="light_text">#0F172A</color>
+    <color name="light_border">#E2E8F0</color>
 </resources>

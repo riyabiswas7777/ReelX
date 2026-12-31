@@ -1,7 +1,12 @@
-# Preserve AndroidX WebKit and Material components
--keepattributes *Annotation*
+# Preserve AndroidX WebKit, Room, and Material components
+-keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod
 -keep class androidx.webkit.** { *; }
 -dontwarn androidx.webkit.**
+-keep class * extends androidx.room.RoomDatabase { *; }
+-keep @androidx.room.Entity class * { *; }
+-keepclassmembers class * {
+    @androidx.room.* <methods>;
+}
 
 # R8 hardening & obfuscation for release builds
 -repackageclasses 'o'
