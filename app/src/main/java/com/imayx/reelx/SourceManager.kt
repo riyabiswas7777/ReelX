@@ -79,4 +79,8 @@ class SourceManager(private val settingsManager: SettingsManager) {
         val nextIdx = (list.indexOf(currentSource) + 1) % list.size
         return list[nextIdx]
     }
+
+    companion object {
+        const val ID_TIK_PORN = "tik_porn"
+    }
 }
