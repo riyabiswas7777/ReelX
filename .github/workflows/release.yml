@@ -42,7 +42,15 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: gradle --no-daemon assembleRelease
+        run: |
+          CERT_SHA=$(keytool -list -v -keystore "$KEYSTORE_FILE" -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" \
+            | awk '/SHA256:/ {gsub(/:/, "", $2); print tolower($2); exit}')
+          if [ -z "$CERT_SHA" ]; then
+            echo "ERROR: Could not read signing cert SHA-256 from keystore!" >&2
+            exit 1
+          fi
+          export EXPECTED_CERT_SHA256="$CERT_SHA"
+          gradle --no-daemon assembleRelease
 
       - name: Verify APK signature
         run: |
@@ -61,7 +69,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG="v2.0-${{ github.run_number }}"
+          TAG="v2.1-${{ github.run_number }}"
           APK=$(find app/build/outputs/apk/release -name "*.apk" | head -n 1)
           cp "$APK" ReelX-release.apk
           gh release create "$TAG" ReelX-release.apk \

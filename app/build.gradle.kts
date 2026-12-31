@@ -11,8 +11,10 @@ android {
         applicationId = "com.imayx.reelx"
         minSdk = 24
         targetSdk = 35
-        versionCode = 3
-        versionName = "2.0"
+        versionCode = 4
+        versionName = "2.1"
+        val certPin = System.getenv("EXPECTED_CERT_SHA256")?.trim().orEmpty()
+        buildConfigField("String", "EXPECTED_CERT_SHA256", "\"$certPin\"")
     }
 
     signingConfigs {

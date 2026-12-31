@@ -13,7 +13,7 @@
         android:layout_height="match_parent"
         android:background="@color/amoled_black" />
 
-    <!-- Native app-style full-screen loading overlay (replaces browser header progress bar) -->
+    <!-- Native app-style full-screen AMOLED loading screen with ReelX logo -->
     <LinearLayout
         android:id="@+id/appLoadingOverlay"
         android:layout_width="match_parent"
@@ -23,19 +23,16 @@
         android:orientation="vertical"
         android:visibility="gone">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:letterSpacing="0.08"
-            android:text="@string/app_name"
-            android:textColor="@color/text_primary"
-            android:textSize="34sp"
-            android:textStyle="bold" />
+        <ImageView
+            android:layout_width="96dp"
+            android:layout_height="96dp"
+            android:contentDescription="@string/app_name"
+            android:src="@drawable/reelx_logo" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
+            android:layout_marginTop="10dp"
             android:text="@string/tagline"
             android:textColor="@color/accent_primary"
             android:textSize="13sp" />
@@ -43,15 +40,15 @@
         <com.google.android.material.progressindicator.CircularProgressIndicator
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="28dp"
+            android:layout_marginTop="24dp"
             android:indeterminate="true"
             app:indicatorColor="@color/accent_primary"
-            app:indicatorSize="34dp"
+            app:indicatorSize="32dp"
             app:trackColor="#22FFFFFF"
             app:trackThickness="3dp" />
     </LinearLayout>
 
-    <!-- Minimal floating top controls: scrollable 20-source bar + mute + download + controls -->
+    <!-- Ultra-minimal floating controls: left 3-dot/line provider button, open center, right icons -->
     <LinearLayout
         android:id="@+id/topOverlay"
         android:layout_width="match_parent"
@@ -59,39 +56,35 @@
         android:layout_gravity="top"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingStart="10dp"
+        android:paddingStart="12dp"
         android:paddingTop="10dp"
-        android:paddingEnd="10dp"
+        android:paddingEnd="12dp"
         android:paddingBottom="8dp">
 
-        <HorizontalScrollView
-            android:id="@+id/sourceScrollView"
-            android:layout_width="0dp"
-            android:layout_height="38dp"
-            android:layout_weight="1"
+        <ImageButton
+            android:id="@+id/btnProviders"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
             android:background="@drawable/bg_pill"
-            android:clipToPadding="false"
-            android:paddingStart="3dp"
-            android:paddingEnd="3dp"
-            android:scrollbars="none">
+            android:contentDescription="@string/action_providers"
+            android:padding="9dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_providers" />
 
-            <LinearLayout
-                android:id="@+id/sourceChipContainer"
-                android:layout_width="wrap_content"
-                android:layout_height="match_parent"
-                android:gravity="center_vertical"
-                android:orientation="horizontal" />
-        </HorizontalScrollView>
+        <View
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
 
         <TextView
             android:id="@+id/privateBadge"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="6dp"
+            android:layout_marginEnd="6dp"
             android:background="@drawable/bg_pill"
-            android:paddingStart="7dp"
+            android:paddingStart="8dp"
             android:paddingTop="4dp"
-            android:paddingEnd="7dp"
+            android:paddingEnd="8dp"
             android:paddingBottom="4dp"
             android:text="@string/label_private_badge"
             android:textColor="@color/accent_primary"
@@ -101,8 +94,8 @@
 
         <ImageButton
             android:id="@+id/btnMute"
-            android:layout_width="38dp"
-            android:layout_height="38dp"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
             android:layout_marginStart="6dp"
             android:background="@drawable/bg_pill"
             android:contentDescription="@string/action_mute_toggle"
@@ -112,8 +105,8 @@
 
         <ImageButton
             android:id="@+id/btnDownload"
-            android:layout_width="38dp"
-            android:layout_height="38dp"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
             android:layout_marginStart="6dp"
             android:background="@drawable/bg_pill"
             android:contentDescription="@string/action_download"
@@ -123,8 +116,8 @@
 
         <ImageButton
             android:id="@+id/btnControls"
-            android:layout_width="38dp"
-            android:layout_height="38dp"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
             android:layout_marginStart="6dp"
             android:background="@drawable/bg_pill"
             android:contentDescription="@string/action_controls"

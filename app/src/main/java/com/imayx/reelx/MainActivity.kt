@@ -32,6 +32,7 @@ import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.imayx.reelx.databinding.ActivityMainBinding
 import com.imayx.reelx.databinding.SheetControlsBinding
+import com.imayx.reelx.databinding.SheetProvidersBinding
 
 class MainActivity : AppCompatActivity(), WebViewManager.Callbacks, SourceManager.Listener {
 
@@ -43,7 +44,6 @@ class MainActivity : AppCompatActivity(), WebViewManager.Callbacks, SourceManage
     private lateinit var videoPlaybackManager: VideoPlaybackManager
     private lateinit var webViewManager: WebViewManager
 
-    private val chipViews = mutableMapOf<VideoSource, TextView>()
     private val mainHandler = Handler(Looper.getMainLooper())
     private var loadingSafetyRunnable: Runnable? = null
 
@@ -55,6 +55,14 @@ class MainActivity : AppCompatActivity(), WebViewManager.Callbacks, SourceManage
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (!SecurityGuard.verifyIntegrity(this)) {
+            MaterialAlertDialogBuilder(this)
+                .setMessage(SecurityGuard.tamperMessage())
+                .setCancelable(false)
+                .setPositiveButton(R.string.action_close) { _, _ -> finishAndRemoveTask() }
+                .show()
+            return
+        }
         volumeControlStream = AudioManager.STREAM_MUSIC
         WindowCompat.setDecorFitsSystemWindows(window, false)
         binding = ActivityMainBinding.inflate(layoutInflater)
@@ -76,13 +84,11 @@ class MainActivity : AppCompatActivity(), WebViewManager.Callbacks, SourceManage
         )
 
         setupInsets()
-        buildSourceChips()
         setupControls()
         setupBackNavigation()
         registerNetworkMonitor()
 
         sourceManager.addListener(this)
-        updateSourceChipUi(sourceManager.currentSource)
         updateMuteButtonUi()
         updatePrivateBadge()
         attachSource(sourceManager.currentSource)
@@ -108,34 +114,56 @@ class MainActivity : AppCompatActivity(), WebViewManager.Callbacks, SourceManage
         }
     }
 
-    private fun buildSourceChips() {
-        val container = binding.sourceChipContainer
-        container.removeAllViews()
-        chipViews.clear()
+    private fun showProvidersSheet() {
+        val dialog = BottomSheetDialog(this, R.style.Theme_ReelX_BottomSheet)
+        val sheetBinding = SheetProvidersBinding.inflate(layoutInflater)
+        dialog.setContentView(sheetBinding.root)
+        val list = sheetBinding.providerListContainer
+        val active = sourceManager.currentSource
         for (src in VideoSource.entries) {
-            val chip = TextView(this).apply {
-                text = src.displayName
-                setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
-                typeface = android.graphics.Typeface.DEFAULT_BOLD
-                gravity = Gravity.CENTER
-                maxLines = 1
+            val isSelected = src == active
+            val row = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
                 isClickable = true
                 isFocusable = true
-                setPadding(dpToPx(14), 0, dpToPx(14), 0)
+                setPadding(dpToPx(14), dpToPx(12), dpToPx(14), dpToPx(12))
+                setBackgroundResource(if (isSelected) R.drawable.bg_pill_active else 0)
                 layoutParams = LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT,
-                    dpToPx(32)
-                ).apply {
-                    marginEnd = dpToPx(2)
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT
+                ).apply { bottomMargin = dpToPx(4) }
+                setOnClickListener {
+                    sourceManager.switchTo(src)
+                    dialog.dismiss()
                 }
-                setOnClickListener { sourceManager.switchTo(src) }
             }
-            chipViews[src] = chip
-            container.addView(chip)
+            val label = TextView(this).apply {
+                text = src.displayName
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
+                typeface = if (isSelected) android.graphics.Typeface.DEFAULT_BOLD else android.graphics.Typeface.DEFAULT
+                setTextColor(getColor(if (isSelected) R.color.accent_on_primary else R.color.text_primary))
+                layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+            }
+            row.addView(label)
+            if (isSelected) {
+                val badge = TextView(this).apply {
+                    text = getString(R.string.label_active_provider)
+                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 10f)
+                    typeface = android.graphics.Typeface.DEFAULT_BOLD
+                    setTextColor(getColor(R.color.accent_on_primary))
+                }
+                row.addView(badge)
+            }
+            list.addView(row)
         }
+        dialog.show()
     }
 
     private fun setupControls() {
+        binding.btnProviders.setOnClickListener {
+            showProvidersSheet()
+        }
         binding.btnMute.setOnClickListener {
             val nextMuted = !videoPlaybackManager.isMutedByDefault
             val wv = webViewManager.getOrCreate(sourceManager.currentSource)
@@ -228,7 +256,6 @@ class MainActivity : AppCompatActivity(), WebViewManager.Callbacks, SourceManage
 
     override fun onSourceChanged(source: VideoSource, previous: VideoSource) {
         webViewManager.pauseSource(previous)
-        updateSourceChipUi(source)
         hideErrorOverlay()
         attachSource(source)
     }
@@ -245,20 +272,6 @@ class MainActivity : AppCompatActivity(), WebViewManager.Callbacks, SourceManage
         container.removeAllViews()
         (webView.parent as? ViewGroup)?.removeView(webView)
         container.addView(webView)
-    }
-
-    private fun updateSourceChipUi(active: VideoSource) {
-        chipViews.forEach { (src, view) ->
-            val selected = src == active
-            view.setBackgroundResource(if (selected) R.drawable.bg_pill_active else 0)
-            view.setTextColor(getColor(if (selected) R.color.accent_on_primary else R.color.text_secondary))
-        }
-        chipViews[active]?.let { selectedChip ->
-            binding.sourceScrollView.post {
-                val targetX = selectedChip.left - (binding.sourceScrollView.width - selectedChip.width) / 2
-                binding.sourceScrollView.smoothScrollTo(targetX.coerceAtLeast(0), 0)
-            }
-        }
     }
 
     private fun updateMuteButtonUi() {

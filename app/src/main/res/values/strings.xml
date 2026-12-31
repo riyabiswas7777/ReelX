@@ -7,6 +7,9 @@
     <string name="source_xxx_follow">XXXFollow</string>
 
     <string name="action_controls">Controls</string>
+    <string name="action_providers">Switch source</string>
+    <string name="label_choose_provider">Sources</string>
+    <string name="label_active_provider">ACTIVE</string>
     <string name="action_mute_toggle">Toggle mute</string>
     <string name="action_download">Download direct video</string>
     <string name="msg_download_started">Download started (saved to Downloads).</string>
@@ -51,5 +54,5 @@
     <string name="err_body_playback">The video format or stream could not play inside WebView. Check the site\'s controls or try reloading.</string>
 
     <string name="privacy_policy_title">ReelX Privacy Policy</string>
-    <string name="privacy_policy_body">ReelX ("Just Scroll.") is a third-party, content-only video viewer.\n\n• No accounts or uploads: ReelX does not create user accounts, profiles, comments, analytics, or upload any personal content.\n• Third-party websites: Content is loaded directly inside Android WebView from tik.porn and www.xxxfollow.com. Those websites have their own privacy policies, age verification, login systems, and cookies.\n• Local storage only: Your preferences (Clean Mode, Private Browsing, last selected source) stay on this device via SharedPreferences and are excluded from cloud backup.\n• Data controls: You can clear browsing history/cache and website cookies at any time from Controls. Private Browsing uses an ephemeral WebView profile on supported devices and clears temporary session data on exit.\n• Security: HTTPS-only connections, Safe Browsing, no unrestricted JavaScript bridges, and no universal file access.\n• Compliance: ReelX never extracts, redistributes, or bypasses anti-bot protections, age verification, consent dialogs, or access restrictions.</string>
+    <string name="privacy_policy_body">ReelX ("Just Scroll.") is a third-party, content-only video viewer.\n\n• No accounts or uploads: ReelX does not create user accounts, profiles, comments, analytics, or upload any personal content.\n• Third-party websites: Content is loaded directly inside Android WebView from supported third-party video sources selected in the app menu. Those websites have their own privacy policies, age verification, login systems, and cookies.\n• Local storage only: Your preferences (Clean Mode, Private Browsing, last selected source) stay on this device via SharedPreferences and are excluded from cloud backup.\n• Data controls: You can clear browsing history/cache and website cookies at any time from Controls. Private Browsing uses an ephemeral WebView profile on supported devices and clears temporary session data on exit.\n• Security: HTTPS-only connections, Safe Browsing, no unrestricted JavaScript bridges, no universal file access, obfuscated endpoints, and runtime integrity checks.\n• Compliance: ReelX never extracts, redistributes, or bypasses anti-bot protections, age verification, consent dialogs, or access restrictions.</string>
 </resources>

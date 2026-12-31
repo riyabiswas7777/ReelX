@@ -164,6 +164,7 @@ class WebViewManager(
     @SuppressLint("SetJavaScriptEnabled")
     @Suppress("DEPRECATION")
     private fun createConfiguredWebView(source: VideoSource, privateMode: Boolean): WebView {
+        WebView.setWebContentsDebuggingEnabled(false)
         val webView = WebView(context).apply {
             layoutParams = ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,

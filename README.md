@@ -1,6 +1,14 @@
+<p align="center">
+  <img src="docs/reelx-logo.png" alt="ReelX Logo" width="140" />
+</p>
+
 # ReelX — Just Scroll.
 
-A minimal, AMOLED-friendly, content-only Android video viewer built in **Kotlin + Material 3 + Android WebView** (`com.imayx.reelx`, v1.0).
+A minimal, AMOLED-friendly, content-only Android video viewer built in **Kotlin + Material 3 + Android WebView** (`com.imayx.reelx`, v2.1).
+
+- **20 video sources** accessible via the clean **left-side 3-dot/line provider menu** (unobstructed full-screen center).
+- **Auto-muted playback** with native Mute/Unmute icon, **direct MP4/WebM Download** button, **ad-network/cosmetic filter**, **full-screen AMOLED app loading overlay**, and optional `Tik.Porn` promo signup card skipped.
+- See [docs/IMAYX_ADS_BACKEND_PROMPT.md](docs/IMAYX_ADS_BACKEND_PROMPT.md) for the `imayx.in` backend ad-gated watch-time prompt.
 
 ReelX loads original video/reel feeds directly inside Android WebView from:
 - **Tik.Porn** — `https://tik.porn/`
