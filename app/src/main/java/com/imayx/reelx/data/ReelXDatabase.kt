@@ -18,7 +18,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         SourceHealthEntity::class,
         SearchHistoryEntity::class
     ],
-    version = 1,
+    version = 2,
     exportSchema = false
 )
 abstract class ReelXDatabase : RoomDatabase() {
@@ -35,8 +35,14 @@ abstract class ReelXDatabase : RoomDatabase() {
         @Volatile
         private var INSTANCE: ReelXDatabase? = null
 
-        // Ready for future schema versions without destructive data loss
-        private val MIGRATIONS = emptyArray<Migration>()
+        private val MIGRATION_1_2 = object : Migration(1, 2) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE sources ADD COLUMN region TEXT NOT NULL DEFAULT 'Global'")
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_sources_region ON sources(region)")
+            }
+        }
+
+        private val MIGRATIONS = arrayOf(MIGRATION_1_2)
 
         fun getInstance(context: Context): ReelXDatabase {
             return INSTANCE ?: synchronized(this) {

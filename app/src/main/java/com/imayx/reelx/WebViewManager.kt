@@ -268,8 +268,11 @@ class WebViewManager(
                 if (!privateMode) {
                     CookieManager.getInstance().flush()
                     if (!url.isNullOrBlank() && url.startsWith("https://")) {
+                        // Capture WebView properties strictly on the main thread before Dispatchers.IO.
+                        val pageTitle = view.title.orEmpty()
+                        val sourceId = source.sourceId
                         scope.launch {
-                            historyDao.insert(BrowsingHistoryEntity(sourceId = source.sourceId, originalUrl = url, title = view.title.orEmpty()))
+                            historyDao.insert(BrowsingHistoryEntity(sourceId = sourceId, originalUrl = url, title = pageTitle))
                         }
                     }
                 }

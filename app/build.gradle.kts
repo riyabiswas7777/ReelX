@@ -12,8 +12,8 @@ android {
         applicationId = "com.imayx.reelx"
         minSdk = 24
         targetSdk = 35
-        versionCode = 5
-        versionName = "3.0"
+        versionCode = 6
+        versionName = "3.1"
         val certPin = System.getenv("EXPECTED_CERT_SHA256")?.trim().orEmpty()
         buildConfigField("String", "EXPECTED_CERT_SHA256", "\"$certPin\"")
     }

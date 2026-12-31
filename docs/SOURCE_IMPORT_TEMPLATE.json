@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "notes": "Bulk-import verified official HTTPS video sources only. Do not include blocked mirrors, proxy domains, or unverified sites. Supported regions: Global, Indonesia, East Asia, Russia / CIS, Europe, Americas, Other.",
+  "sources": [
+    {
+      "sourceId": "example_id_source",
+      "name": "Example Official Source",
+      "officialUrl": "https://example.com/",
+      "enabled": false,
+      "adapterType": "PornTokAdapter",
+      "category": "Short Video",
+      "region": "Indonesia",
+      "feedType": "Vertical / Web",
+      "guestAccessStatus": "Free guest",
+      "loginRequired": false,
+      "subscriptionRequired": false,
+      "ageVerificationRequired": true,
+      "embeddingPermission": "Top-level WebView",
+      "downloadPermission": false,
+      "officialAlternateDomain": ""
+    }
+  ]
+}

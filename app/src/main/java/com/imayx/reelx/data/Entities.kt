@@ -6,7 +6,7 @@ import androidx.room.PrimaryKey
 
 @Entity(
     tableName = "sources",
-    indices = [Index("enabled"), Index("sourceStatus"), Index("category")]
+    indices = [Index("enabled"), Index("sourceStatus"), Index("category"), Index("region")]
 )
 data class SourceEntity(
     @PrimaryKey val sourceId: String,
@@ -19,6 +19,7 @@ data class SourceEntity(
     val failureReason: String = "",
     val adapterType: String,
     val category: String = "Short Video",
+    val region: String = "Global",
     val feedType: String = "Vertical / Web",
     val guestAccessStatus: String = "Unknown",
     val loginRequired: Boolean = false,

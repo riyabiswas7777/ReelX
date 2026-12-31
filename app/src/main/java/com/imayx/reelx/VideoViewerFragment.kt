@@ -158,8 +158,9 @@ class VideoViewerFragment : Fragment(), WebViewManager.Callbacks {
         binding.btnOverlayLike.visibility = if (adapter.bookmarkSupport) View.VISIBLE else View.GONE
         binding.btnOverlayFullscreen.visibility = if (adapter.fullscreenSupport) View.VISIBLE else View.GONE
         webViewManager.resume(src.sourceId)
+        val currentPageUrl = wv.url ?: src.officialUrl
         viewLifecycleOwner.lifecycleScope.launch {
-            val liked = viewModel.repository.bookmarkManager.isBookmarked(wv.url ?: src.officialUrl)
+            val liked = viewModel.repository.bookmarkManager.isBookmarked(currentPageUrl)
             _binding?.btnOverlayLike?.setImageResource(if (liked) R.drawable.ic_heart_filled else R.drawable.ic_heart_outline)
         }
     }

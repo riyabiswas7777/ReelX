@@ -64,6 +64,7 @@ class SourceManager(
                     put("enabled", s.enabled)
                     put("adapterType", s.adapterType)
                     put("category", s.category)
+                    put("region", s.region)
                     put("feedType", s.feedType)
                     put("guestAccessStatus", s.guestAccessStatus)
                     put("loginRequired", s.loginRequired)
@@ -98,6 +99,7 @@ class SourceManager(
                     sourceStatus = "UNKNOWN",
                     adapterType = adapterType,
                     category = o.optString("category", "Video"),
+                    region = o.optString("region", "Global"),
                     feedType = o.optString("feedType", "Standard Web"),
                     guestAccessStatus = o.optString("guestAccessStatus", "Unknown"),
                     loginRequired = o.optBoolean("loginRequired", false),
